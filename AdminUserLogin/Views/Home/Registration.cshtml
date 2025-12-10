@@ -1,0 +1,30 @@
+﻿@model AdminUserLogin.Models.Regist
+@{
+    ViewBag.Title = "Registration";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<main>
+    @*<p>@TempData["SuccessMessage"]</p>*@
+    <div style="color: green; background-color: #e8f5e9; border-radius: 5px;">
+        @TempData["SuccessMessage"]
+    </div>
+    <h2>Registration</h2>
+
+    <form action="@Url.Action("Registration","Home")" method="POST">
+        @Html.AntiForgeryToken()
+        <label for="name">ID:</label><br />
+        <input type="text" id="name" name="ID" required><br /><br />
+        <label for="name">Name:</label><br />
+        <input type="text" id="name" name="Name" required><br /><br />
+
+        <label for="email">Email:</label><br />
+        <input type="email" id="email" name="Email" required><br /><br />
+
+        <label for="password">Password:</label><br />
+        <input type="password" id="password" name="Password" required><br /><br />
+
+        <button type="submit" class="btn btn-primary">Register</button>
+
+    </form>
+
+</main>
